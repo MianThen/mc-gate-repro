@@ -1,0 +1,16 @@
+garch p=0.98 shared    S=0.0  bias=-0.01416  sd_emp=0.43623  sd_form=0.43529  ratio=1.002  CV(sd)~0.002
+garch p=0.50 shared    S=0.0  bias=-0.01486  sd_emp=0.43992  sd_form=0.43529  ratio=1.011  CV(sd)~0.011
+garch p=0.98 indep     S=0.0  bias=-0.00631  sd_emp=0.45008  sd_form=0.43529  ratio=1.034  CV(sd)~0.034
+gauss (no cluster)     S=0.0  bias=-0.02000  sd_emp=0.44861  sd_form=0.43529  ratio=1.031  CV(sd)~0.031
+garch p=0.98 shared    S=0.6  bias=+0.07184  sd_emp=0.46181  sd_form=0.44069  ratio=1.048  CV(sd)~0.048
+garch p=0.50 shared    S=0.6  bias=+0.01509  sd_emp=0.44624  sd_form=0.44069  ratio=1.013  CV(sd)~0.013
+garch p=0.98 indep     S=0.6  bias=+0.03867  sd_emp=0.44811  sd_form=0.44069  ratio=1.017  CV(sd)~0.017
+gauss (no cluster)     S=0.6  bias=+0.00403  sd_emp=0.43154  sd_form=0.43838  ratio=0.984  CV(sd)~-0.016
+garch p=0.98 shared    S=1.2  bias=+0.11395  sd_emp=0.50990  sd_form=0.45653  ratio=1.117  CV(sd)~0.117
+garch p=0.50 shared    S=1.2  bias=+0.00586  sd_emp=0.44322  sd_form=0.45653  ratio=0.971  CV(sd)~-0.029
+garch p=0.98 indep     S=1.2  bias=+0.10146  sd_emp=0.49410  sd_form=0.45653  ratio=1.082  CV(sd)~0.082
+gauss (no cluster)     S=1.2  bias=-0.00136  sd_emp=0.44674  sd_form=0.44755  ratio=0.998  CV(sd)~-0.002
+garch p=0.98 shared    S=1.8  bias=+0.19782  sd_emp=0.60517  sd_form=0.48177  ratio=1.256  CV(sd)~0.256
+garch p=0.50 shared    S=1.8  bias=+0.02298  sd_emp=0.47037  sd_form=0.48177  ratio=0.976  CV(sd)~-0.024
+garch p=0.98 indep     S=1.8  bias=+0.14740  sd_emp=0.56857  sd_form=0.48177  ratio=1.180  CV(sd)~0.180
+gauss (no cluster)     S=1.8  bias=-0.00057  sd_emp=0.44493  sd_form=0.46242  ratio=0.962  CV(sd)~-0.038

@@ -1,0 +1,9 @@
+P4B T=  4 ratio=0.10 rho=0.0785 f_bh=0.7155 Full=726 Dsr=726 Fdr=1431 divFD=0.00 divFF=35.25
+P4B T=  4 ratio=0.25 rho=0.1962 f_bh=0.7120 Full=795 Dsr=795 Fdr=1424 divFD=0.00 divFF=31.45
+P4B T=  4 ratio=0.45 rho=0.3531 f_bh=0.7135 Full=985 Dsr=985 Fdr=1427 divFD=0.00 divFF=22.10
+P4B T= 20 ratio=0.10 rho=0.0485 f_bh=0.5005 Full=351 Dsr=351 Fdr=1001 divFD=0.00 divFF=32.50
+P4B T= 20 ratio=0.25 rho=0.1213 f_bh=0.5230 Full=449 Dsr=449 Fdr=1046 divFD=0.00 divFF=29.85
+P4B T= 20 ratio=0.45 rho=0.2183 f_bh=0.4915 Full=613 Dsr=613 Fdr=983 divFD=0.00 divFF=18.50
+P4B T=100 ratio=0.10 rho=0.0252 f_bh=0.3450 Full=239 Dsr=239 Fdr=690 divFD=0.00 divFF=22.55
+P4B T=100 ratio=0.25 rho=0.0630 f_bh=0.3290 Full=277 Dsr=277 Fdr=658 divFD=0.00 divFF=19.05
+P4B T=100 ratio=0.45 rho=0.1134 f_bh=0.3525 Full=400 Dsr=400 Fdr=705 divFD=0.00 divFF=15.25

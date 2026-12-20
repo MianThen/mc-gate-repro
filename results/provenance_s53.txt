@@ -1,0 +1,56 @@
+# §5.3 机时证据来源（provenance）
+#
+# 论文树：thenmian@thenmian:/mnt/fdisk/quant/Transformer-Quant-Engine
+#   注意：phase2 文档在 cpp_engine/docs/mc_gate_phase2/，**不是** 仓库根的 docs/
+# 论文树 HEAD：ff5c7db（= results-freeze-1.17 的 commit，annotated tag 8a55f22）
+# 头文件（rsync 到 /tmp/qgate_s53/include/，运行时未改动）：
+#   mc_gate_dgp.h  c2e43c96969c05d08a44df1eddabad67
+#   mc_gate_rng.h  96fc1eed4a75b93ae5db740b23a756f7
+#   两个头文件在本地沙盒树与论文树 **逐字节相同**，故本组程序在两处编译的是同一份代码。
+# 编译器：远端 g++ 13.3.0 (Ubuntu 24.04)；本地 Apple clang（版本见下）
+#
+# 程序（本目录）→ 远端二进制 → 日志：
+#   dgp_moment_audit.cpp      -> /tmp/qgate_s53/dgp_moment_audit      -> dgp_moment_audit.log
+#   tail_dependence_probe.cpp -> /tmp/qgate_s53/tail_dependence_probe -> tail_dependence_probe.log
+#   kurtosis_estimability.cpp -> /tmp/qgate_s53/kurtosis_estimability -> kurtosis_estimability.log
+#   garch_var.cpp             -> /tmp/qgate_s53/garch_var             -> garch_var.log
+#
+# 跨机对账（§5.2 的反例证据）：
+#   crossmachine_z_local.txt / crossmachine_z_remote.txt       各 20000 个 normal_z 位模式
+#   crossmachine_panel_local.txt / crossmachine_panel_remote.txt 各 60 个网格面板摘要
+#
+#   **生成源（2026-11-16 补齐，此前缺失）**：
+#     crossmachine_probe.cpp  —— 上两份文件的生成源
+#         ./crossmachine_probe z 20000 > crossmachine_z_<host>.txt
+#         ./crossmachine_probe panels  > crossmachine_panel_<host>.txt
+#     规则已反推并逐位验证：SEED=424242，rho=0.30，composition=null，kappa=0；
+#         z 流   = Pcg64(424242) 连续 normal_z() 20000 次，输出 double 位模式
+#         面板   = generate_with_kappa(...) 后对 T*N 个 double 位模式做 FNV-1a 64
+#     本地树实测：z 20000/20000 逐位复现；panel 60/60 摘要复现。
+#     这补上了原先「两份跨机文件没有源码、无法独立重放」的缺口（§7.1 的静默成功类）。
+#
+#   决策层落点（§5.2.3(a-iii)）：
+#     crossmachine_decide.txt   —— 两机 max-SR 的实测差（22 个可重建组合，最大 2.776e-17，
+#                                  其中 15 个精确为 0）。不推导 ε 的界，只报实测。
+#     decide_from_z.cpp         —— 上者的生成源：把 z 位模式喂回消费顺序重建面板。
+#                                  注意 z 文件仅 20000 个值，need=per*N*(1+T) 超限时
+#                                  必须报 INSUFFICIENT 退出，不得静默读越界。
+#
+#   隐藏状态注入（§7.2 新失败类）：
+#     probe_start_state.txt  —— 20/20 DEPENDS_ON_START_STATE（4 族 × 5 个 N，inject {0,1,2}）
+#     probe_clean_state.txt  —— 60/60 CLEAN（网格实际运行时缓存为空，§6 数字未被污染）
+#     state_probe.cpp        —— 上两者的生成源。**每格必须 fork 子进程**：
+#                                v1 的 normal_z 无清缓存 API，同进程连跑会让前一格的
+#                                残留态污染下一格的 inject0（实测 shortvol 上会差一格）。
+#
+#
+#   决策层完整覆盖（36/36，补 crossmachine_decide.txt 的 22/36 缺口）：
+#     crossmachine_decide_full.txt —— crossmachine_probe.cpp 的 decide 模式在两台主机上
+#                                   各直接跑一次（local arm64 / remote x86_64），
+#                                   36 个 (T,N) 组合全覆盖，max|Δmax-SR| = 8.327e-17，
+#                                   其中 9 个精确为 0。**不需要扩大 z dump**：
+#                                   重建法受 need=per*N*(1+T)<=20000 限制，直接跑生成器不受此限。
+# 配置来源（§5.4 要用）：
+#   论文树 cpp_engine/configs/mc/mc_gate_core_v1.json  680 cells（唯一真源）
+#   本地沙盒树同一路径仅 278 cells —— 本地树是陈旧快照，不得作为分析基底
+2026-11-15T08:41:57Z

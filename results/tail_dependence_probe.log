@@ -1,0 +1,20 @@
+TAILDEP_BEGIN T=100 N=20000 rho=0.30 reps=8
+TAILDEP gauss     c=2.5 | P(|rj|>c*sd)=0.012426  P(|rj|>c*sd | |ri|>c*sd)=0.042580  ratio=  3.427 | corr(|r|)=0.0790
+TAILDEP gauss     c=3.0 | P(|rj|>c*sd)=0.002696  P(|rj|>c*sd | |ri|>c*sd)=0.017608  ratio=  6.531 | corr(|r|)=0.0790
+TAILDEP gauss     c=4.0 | P(|rj|>c*sd)=0.000063  P(|rj|>c*sd | |ri|>c*sd)=0.001934  ratio= 30.785 | corr(|r|)=0.0790
+TAILDEP gauss     c=5.0 | P(|rj|>c*sd)=0.000001  P(|rj|>c*sd | |ri|>c*sd)=0.000000  ratio=  0.000 | corr(|r|)=0.0790
+TAILDEP gauss     c=6.0 | P(|rj|>c*sd)=0.000000  P(|rj|>c*sd | |ri|>c*sd)=0.000000  ratio=  0.000 | corr(|r|)=0.0790
+TAILDEP gauss     c=7.0 | P(|rj|>c*sd)=0.000000  P(|rj|>c*sd | |ri|>c*sd)=0.000000  ratio=  0.000 | corr(|r|)=0.0790
+TAILDEP t5_impl   c=2.5 | P(|rj|>c*sd)=0.021033  P(|rj|>c*sd | |ri|>c*sd)=0.105039  ratio=  4.994 | corr(|r|)=0.1350
+TAILDEP t5_impl   c=3.0 | P(|rj|>c*sd)=0.009643  P(|rj|>c*sd | |ri|>c*sd)=0.092076  ratio=  9.548 | corr(|r|)=0.1350
+TAILDEP t5_impl   c=4.0 | P(|rj|>c*sd)=0.002508  P(|rj|>c*sd | |ri|>c*sd)=0.086889  ratio= 34.649 | corr(|r|)=0.1350
+TAILDEP t5_impl   c=5.0 | P(|rj|>c*sd)=0.000838  P(|rj|>c*sd | |ri|>c*sd)=0.080481  ratio= 96.025 | corr(|r|)=0.1350
+TAILDEP t5_impl   c=6.0 | P(|rj|>c*sd)=0.000331  P(|rj|>c*sd | |ri|>c*sd)=0.061133  ratio=184.622 | corr(|r|)=0.1350
+TAILDEP t5_impl   c=7.0 | P(|rj|>c*sd)=0.000148  P(|rj|>c*sd | |ri|>c*sd)=0.056242  ratio=379.052 | corr(|r|)=0.1350
+TAILDEP mvt5_ref  c=2.5 | P(|rj|>c*sd)=0.023197  P(|rj|>c*sd | |ri|>c*sd)=0.194568  ratio=  8.388 | corr(|r|)=0.2711
+TAILDEP mvt5_ref  c=3.0 | P(|rj|>c*sd)=0.011710  P(|rj|>c*sd | |ri|>c*sd)=0.178832  ratio= 15.272 | corr(|r|)=0.2711
+TAILDEP mvt5_ref  c=4.0 | P(|rj|>c*sd)=0.003572  P(|rj|>c*sd | |ri|>c*sd)=0.161513  ratio= 45.217 | corr(|r|)=0.2711
+TAILDEP mvt5_ref  c=5.0 | P(|rj|>c*sd)=0.001338  P(|rj|>c*sd | |ri|>c*sd)=0.152545  ratio=113.983 | corr(|r|)=0.2711
+TAILDEP mvt5_ref  c=6.0 | P(|rj|>c*sd)=0.000588  P(|rj|>c*sd | |ri|>c*sd)=0.145152  ratio=246.936 | corr(|r|)=0.2711
+TAILDEP mvt5_ref  c=7.0 | P(|rj|>c*sd)=0.000287  P(|rj|>c*sd | |ri|>c*sd)=0.133290  ratio=464.627 | corr(|r|)=0.2711
+TAILDEP_DONE

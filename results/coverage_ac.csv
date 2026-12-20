@@ -1,0 +1,46 @@
+AC,landing,category,note
+AC-01,yes,labelled,grid inference
+AC-02,yes,labelled,"card harness, labelled at this round"
+AC-03,yes,labelled,"card harness, labelled at this round"
+AC-04,no,card-not-wired,C12 verify is a .sh and not wired into L0 (needs build artefacts)
+AC-05,yes,labelled,"card harness, labelled at this round"
+AC-06,no,card-not-wired,no c01 verify file exists; card_C01.json carries an inline verify_cmd only
+AC-07,no,card-not-wired,C02 verify is a .sh and not wired into L0
+AC-08,yes,labelled,truth recovery AC-08 v2
+AC-09,yes,labelled,canary
+AC-10,no,one-off-grid,negative block zero-selection measured in grid
+AC-11,no,one-off-grid,rho=0 analytic bands measured in grid
+AC-12,no,out-of-scope,needs production-side governance logic
+AC-13,yes,labelled,threshold consistency
+AC-14,no,partial,python recompute on 1 matrix not 120
+AC-15,yes,labelled,
+AC-16,yes,labelled,
+AC-17,yes,labelled,
+AC-18,yes,labelled,trace
+AC-19,no,static-check,no truth symbols in decide headers
+AC-20,yes,labelled,"card harness, labelled at this round"
+AC-21,yes,labelled,"card harness, labelled at this round"
+AC-22,yes,labelled,
+AC-23,yes,labelled,"card harness, labelled at this round"
+AC-24,yes,labelled,budget field
+AC-25,yes,labelled,strict smoke
+AC-26,no,static-check,stdlib only
+AC-27,yes,labelled,panel_ref reuse
+AC-28,no,out-of-scope,needs production-side artifact_hash
+AC-29,yes,labelled,
+AC-30,no,out-of-scope,pilot must precede main run; cannot be mechanised post hoc -> main run left no verifiable ordering record
+AC-31,yes,labelled,timing discipline
+AC-32,yes,labelled,
+AC-33,no,card-not-wired,C26 verify .awk exists but is not wired into L0
+AC-34,yes,labelled,"card harness, labelled at this round"
+AC-35,yes,labelled,dual threshold persist
+AC-36,yes,labelled,seed collision
+AC-37,yes,labelled,
+AC-38,yes,labelled,panel accounting
+AC-39,yes,labelled,
+AC-40,yes,labelled,
+AC-41,yes,labelled,dimension assertion
+AC-42,yes,labelled,artifact guard
+AC-43,yes,labelled,df relation
+AC-44,yes,labelled,retired constants guard
+AC-45,yes,labelled,landing criterion

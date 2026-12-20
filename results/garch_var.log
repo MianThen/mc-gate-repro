@@ -1,0 +1,13 @@
+GARCHVAR_BEGIN
+GARCHVAR N=  126 reps=400 | E[var]/sig^2 = 0.9695  [q05 0.450, q95 2.136] | E[sd]/sig = 0.9500 | sqrt(E[var]) = 0.9846
+GARCHVAR N=  266 reps=400 | E[var]/sig^2 = 0.9714  [q05 0.536, q95 2.049] | E[sd]/sig = 0.9600 | sqrt(E[var]) = 0.9856
+GARCHVAR N=  520 reps=400 | E[var]/sig^2 = 1.0055  [q05 0.573, q95 1.829] | E[sd]/sig = 0.9780 | sqrt(E[var]) = 1.0027
+GARCHVAR N= 2000 reps=400 | E[var]/sig^2 = 0.9926  [q05 0.704, q95 1.525] | E[sd]/sig = 0.9857 | sqrt(E[var]) = 0.9963
+GARCHVAR N=10000 reps=400 | E[var]/sig^2 = 1.0090  [q05 0.814, q95 1.327] | E[sd]/sig = 0.9993 | sqrt(E[var]) = 1.0045
+CONTROL gauss  N=  126 | E[var]/sig^2 = 0.9998  [q05 0.901, q95 1.111]
+CONTROL gauss  N=  266 | E[var]/sig^2 = 1.0006  [q05 0.927, q95 1.087]
+CONTROL gauss  N=  520 | E[var]/sig^2 = 0.9983  [q05 0.937, q95 1.057]
+CONTROL t5     N=  126 | E[var]/sig^2 = 1.0036  [q05 0.842, q95 1.237]
+CONTROL t5     N=  266 | E[var]/sig^2 = 0.9993  [q05 0.886, q95 1.126]
+CONTROL t5     N=  520 | E[var]/sig^2 = 1.0025  [q05 0.914, q95 1.101]
+GARCHVAR_DONE

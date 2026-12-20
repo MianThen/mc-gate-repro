@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the article and this archive."
+title: "MC-gate reproduction package: threshold-binding Monte Carlo evaluation"
+authors:
+  - family-names: "Tang"
+    given-names: "Zhiliang"
+    orcid: "https://orcid.org/0009-0006-7124-7870"
+version: "1.0-submission"
+date-released: "2026-12-21"
+license: MIT

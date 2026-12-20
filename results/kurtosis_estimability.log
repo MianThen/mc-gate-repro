@@ -1,0 +1,25 @@
+KURT_BEGIN
+--- 解析：实现族（独立 t5 混合）exkurt = 6(rho^2+(1-rho)^2) ---
+ANALYTIC impl   rho=0.00 -> exkurt +6.0000   (multivariate t5 would be +6.0000, ratio 1.000)
+ANALYTIC impl   rho=0.30 -> exkurt +3.4800   (multivariate t5 would be +6.0000, ratio 1.724)
+ANALYTIC impl   rho=0.50 -> exkurt +3.0000   (multivariate t5 would be +6.0000, ratio 2.000)
+ANALYTIC impl   rho=0.70 -> exkurt +3.4800   (multivariate t5 would be +6.0000, ratio 1.724)
+ANALYTIC note: grid uses rho in {0, 0.30, 0.70}; gauss/garch/shortvol only at rho=0.30
+--- 模拟：T=4 N=200000 reps=24（每条 rep 内对 T 条序列取均值）---
+KURT t5_impl    rho=0.00 | predicted  +6.000 | mean  +5.285 | q05  +4.650 q25  +4.791 q50  +5.155 q75  +5.761 q95   +6.292 | min  +4.315 max   +6.793 | spread(q95-q05)   1.641
+KURT t5_impl    rho=0.30 | predicted  +3.480 | mean  +3.091 | q05  +2.683 q25  +2.828 q50  +2.950 q75  +3.367 q95   +3.705 | min  +2.486 max   +3.831 | spread(q95-q05)   1.022
+KURT t5_impl    rho=0.50 | predicted  +3.000 | mean  +2.691 | q05  +2.259 q25  +2.411 q50  +2.586 q75  +2.685 q95   +3.217 | min  +2.145 max   +5.176 | spread(q95-q05)   0.959
+KURT t5_impl    rho=0.70 | predicted  +3.480 | mean  +3.151 | q05  +2.517 q25  +2.760 q50  +2.882 q75  +3.135 q95   +3.793 | min  +2.495 max   +8.383 | spread(q95-q05)   1.276
+KURT mvt5_ref   rho=0.00 | predicted  +6.000 | mean  +5.824 | q05  +4.312 q25  +5.097 q50  +5.422 q75  +6.118 q95   +8.750 | min  +4.274 max  +10.501 | spread(q95-q05)   4.438
+KURT mvt5_ref   rho=0.30 | predicted  +6.000 | mean  +5.934 | q05  +4.403 q25  +4.808 q50  +5.447 q75  +6.157 q95   +9.647 | min  +4.213 max  +10.131 | spread(q95-q05)   5.243
+KURT mvt5_ref   rho=0.70 | predicted  +6.000 | mean  +5.630 | q05  +4.380 q25  +4.696 q50  +5.178 q75  +6.177 q95   +8.402 | min  +4.165 max   +8.856 | spread(q95-q05)   4.021
+--- 模拟：网格长度 N=266，T=4, reps=400（估计量在实用样本量下的稳定性）---
+KURT t5_impl_N266 rho=0.00 | predicted  +6.000 | mean  +3.414 | q05  +1.319 q25  +1.836 q50  +2.568 q75  +3.909 q95   +8.555 | min  +0.682 max  +21.597 | spread(q95-q05)   7.236
+KURT t5_impl_N266 rho=0.30 | predicted  +3.480 | mean  +2.127 | q05  +0.724 q25  +1.100 q50  +1.644 q75  +2.511 q95   +5.238 | min  +0.329 max  +16.088 | spread(q95-q05)   4.514
+--- GARCH: 四阶矩与样本方差 ---
+GARCH_M4 cond=1-b^2-2ab-a^2E[z^4]=-0.0116 -> INFINITE (sample kurtosis diverges with N)
+GARCH_SD N= 126 | E[sample sd]/sigma = 0.9163  [q05 0.6652, q95 1.2800]  (unit variance would be 1.0000)
+GARCH_SD N= 266 | E[sample sd]/sigma = 0.9664  [q05 0.7127, q95 1.5329]  (unit variance would be 1.0000)
+GARCH_SD N= 520 | E[sample sd]/sigma = 0.9665  [q05 0.7502, q95 1.3136]  (unit variance would be 1.0000)
+GARCH_SD N=2000 | E[sample sd]/sigma = 0.9815  [q05 0.8116, q95 1.2749]  (unit variance would be 1.0000)
+KURT_DONE

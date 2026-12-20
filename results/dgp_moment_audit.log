@@ -1,0 +1,72 @@
+DGP_AUDIT_BEGIN
+PARAMS kP=50.4000 kScale=7.099295740 kSigmaP=1.408590424548e-02
+GARCH_M4 alpha=0.08 beta=0.90 phi=0.98 E[z^4]=9.0 | 1-b^2-2ab-a^2*E[z^4] = -0.0116 -> INFINITE 4th moment
+GARCH_VAR omega=0.0200 1-a-b=0.0200 -> unconditional var=1.0000
+--- GRID: 各族在网格实际点上（gauss/garch/shortvol 只出现 rho=0.30）---
+ROW  GRID gauss     rho=0.30 N=   266 T=  4 reps= 200 | sd/sigp   0.9989 (1.0000+-0.0018) | exkurt    -0.009 (derived    +0.000 0, +-0.011) | acf1  -0.0010 (+-0.0024) | acfabs1  -0.0010 (+-0.0023) | mcorr +0.2992 (0.3000+-0.0023)
+TAIL GRID gauss     rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0158  P(|rj|>3sd)=0.0027  ratio=  5.93
+DIST GRID gauss     rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = -0.23 / -0.12 / -0.03 / +0.09 / +0.23   (mean -0.009)
+ROW  GRID gauss     rho=0.30 N=   266 T=100 reps= 200 | sd/sigp   0.9982 (1.0000+-0.0010) | exkurt    -0.022 (derived    +0.000 0, +-0.003) | acf1  -0.0047 (+-0.0014) | acfabs1  -0.0025 (+-0.0005) | mcorr +0.3013 (0.3000+-0.0013)
+TAIL GRID gauss     rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0157  P(|rj|>3sd)=0.0025  ratio=  6.29
+DIST GRID gauss     rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = -0.08 / -0.06 / -0.02 / +0.00 / +0.05   (mean -0.022)
+ROW  GRID t5        rho=0.30 N=   266 T=  4 reps= 200 | sd/sigp   0.9993 (1.0000+-0.0028) | exkurt    +2.144 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.120) | acf1  -0.0026 (+-0.0024) | acfabs1  -0.0040 (+-0.0022) | mcorr +0.3058 (0.3000+-0.0031)
+TAIL GRID t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0759  P(|rj|>3sd)=0.0095  ratio=  7.98
+DIST GRID t5        rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +0.73 / +1.21 / +1.67 / +2.35 / +5.46   (mean +2.144)
+ROW  GRID t5        rho=0.30 N=   266 T=100 reps= 200 | sd/sigp   0.9970 (1.0000+-0.0015) | exkurt    +2.162 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.058) | acf1  -0.0046 (+-0.0015) | acfabs1  -0.0040 (+-0.0007) | mcorr +0.3032 (0.3000+-0.0022)
+TAIL GRID t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0890  P(|rj|>3sd)=0.0095  ratio=  9.36
+DIST GRID t5        rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +1.48 / +1.76 / +2.04 / +2.31 / +3.13   (mean +2.162)
+ROW  GRID garch     rho=0.30 N=   266 T=  4 reps= 200 | sd/sigp   0.9413 (1.0000+-0.0191) | exkurt    +3.145 (derived      +nan none(4th moment infinite), +-0.201) | acf1  -0.0027 (+-0.0030) | acfabs1  +0.0879 (+-0.0055) | mcorr +0.2874 (0.3000+-0.0032)
+DIST GRID garch     rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +1.08 / +1.70 / +2.44 / +3.56 / +6.99   (mean +3.145)
+ROW  GRID garch     rho=0.30 N=   266 T=100 reps= 200 | sd/sigp   0.9580 (1.0000+-0.0157) | exkurt    +3.294 (derived      +nan none(4th moment infinite), +-0.116) | acf1  -0.0029 (+-0.0017) | acfabs1  +0.0880 (+-0.0042) | mcorr +0.2922 (0.3000+-0.0019)
+DIST GRID garch     rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +1.97 / +2.36 / +2.69 / +3.73 / +5.80   (mean +3.294)
+ROW  GRID shortvol  rho=0.30 N=   266 T=  4 reps= 200 | sd/sigp   1.0007 (1.0000+-0.0033) | exkurt    +4.614 (derived      +nan none(not a §4.2 family), +-0.132) | acf1  -0.0011 (+-0.0025) | acfabs1  -0.0036 (+-0.0022) | mcorr +0.2985 (0.3000+-0.0037)
+DIST GRID shortvol  rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +2.59 / +3.39 / +4.27 / +5.34 / +7.11   (mean +4.614)
+--- RHO: t5 族的 rho 依赖（网格有 0 / 0.3 / 0.7）---
+ROW  RHO t5        rho=0.00 N=   266 T=100 reps= 200 | sd/sigp   0.9944 (1.0000+-0.0006) | exkurt    +3.363 (derived    +6.000 6(rho^2+(1-rho)^2), +-0.040) | acf1  -0.0044 (+-0.0004) | acfabs1  -0.0042 (+-0.0004) | mcorr -0.0000 (0.0000+-0.0001)
+TAIL RHO t5        rho=0.00 | P(|rj|>3sd | |ri|>3sd)=0.0116  P(|rj|>3sd)=0.0116  ratio=  1.00
+DIST RHO t5        rho=0.00 N=   266 | exkurt q05/q25/q50/q75/q95 = +2.63 / +2.99 / +3.28 / +3.66 / +4.29   (mean +3.363)
+ROW  RHO t5        rho=0.70 N=   266 T=100 reps= 200 | sd/sigp   0.9928 (1.0000+-0.0042) | exkurt    +2.339 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.324) | acf1  -0.0014 (+-0.0028) | acfabs1  -0.0052 (+-0.0023) | mcorr +0.6956 (0.7000+-0.0024)
+TAIL RHO t5        rho=0.70 | P(|rj|>3sd | |ri|>3sd)=0.4333  P(|rj|>3sd)=0.0093  ratio= 46.76
+DIST RHO t5        rho=0.70 N=   266 | exkurt q05/q25/q50/q75/q95 = +0.64 / +0.99 / +1.39 / +2.09 / +6.08   (mean +2.339)
+--- REF: 真多元 t(5)，即 §4.2 标签字面所指的分布 ---
+ROW  REF mvt5      rho=0.30 N=   266 T=  4 reps= 200 | sd/sigp   1.0000 (unit-var ref) | exkurt    +3.595 (derived    +6.000 multivariate-t, +-0.275) | acf1  -0.0051 (+-0.0025) | acfabs1  -0.0026 (+-0.0024) | mcorr +0.3026 (0.3000+-0.0036)
+TAIL REF mvt5      rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.1696  P(|rj|>3sd)=0.0115  ratio= 14.69
+DIST REF mvt5      rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +1.16 / +1.81 / +2.47 / +3.77 / +10.08   (mean +3.595)
+ROW  REF mvt5      rho=0.70 N=   266 T=  4 reps= 200 | sd/sigp   1.0000 (unit-var ref) | exkurt    +3.581 (derived    +6.000 multivariate-t, +-0.255) | acf1  -0.0044 (+-0.0035) | acfabs1  -0.0025 (+-0.0032) | mcorr +0.7023 (0.7000+-0.0024)
+TAIL REF mvt5      rho=0.70 | P(|rj|>3sd | |ri|>3sd)=0.3796  P(|rj|>3sd)=0.0116  ratio= 32.83
+DIST REF mvt5      rho=0.70 N=   266 | exkurt q05/q25/q50/q75/q95 = +0.98 / +1.60 / +2.41 / +4.03 / +11.62   (mean +3.581)
+--- CONV: N 方向收敛，T=4, rho=0.30, reps=60 ---
+ROW  CONV t5        rho=0.30 N=   126 T=  4 reps=  60 | sd/sigp   0.9967 (1.0000+-0.0075) | exkurt    +1.844 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.192) | acf1  -0.0145 (+-0.0065) | acfabs1  -0.0130 (+-0.0053) | mcorr +0.2907 (0.3000+-0.0090)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0638  P(|rj|>3sd)=0.0097  ratio=  6.60
+DIST CONV t5        rho=0.30 N=   126 | exkurt q05/q25/q50/q75/q95 = +0.51 / +0.90 / +1.39 / +2.28 / +4.13   (mean +1.844)
+ROW  CONV garch     rho=0.30 N=   126 T=  4 reps=  60 | sd/sigp   0.8858 (1.0000+-0.0208) | exkurt    +2.032 (derived      +nan none(4th moment infinite), +-0.336) | acf1  +0.0013 (+-0.0064) | acfabs1  +0.0444 (+-0.0069) | mcorr +0.2846 (0.3000+-0.0070)
+DIST CONV garch     rho=0.30 N=   126 | exkurt q05/q25/q50/q75/q95 = +0.48 / +0.86 / +1.33 / +1.94 / +5.77   (mean +2.032)
+ROW  CONV t5        rho=0.30 N=   266 T=  4 reps=  60 | sd/sigp   0.9929 (1.0000+-0.0048) | exkurt    +2.048 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.278) | acf1  -0.0080 (+-0.0048) | acfabs1  -0.0109 (+-0.0037) | mcorr +0.2954 (0.3000+-0.0053)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0822  P(|rj|>3sd)=0.0094  ratio=  8.71
+DIST CONV t5        rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +0.65 / +1.07 / +1.44 / +2.13 / +4.04   (mean +2.048)
+ROW  CONV garch     rho=0.30 N=   266 T=  4 reps=  60 | sd/sigp   0.8973 (1.0000+-0.0199) | exkurt    +2.986 (derived      +nan none(4th moment infinite), +-0.299) | acf1  +0.0042 (+-0.0051) | acfabs1  +0.0835 (+-0.0086) | mcorr +0.2909 (0.3000+-0.0064)
+DIST CONV garch     rho=0.30 N=   266 | exkurt q05/q25/q50/q75/q95 = +1.04 / +1.61 / +2.21 / +3.63 / +7.78   (mean +2.986)
+ROW  CONV t5        rho=0.30 N=   520 T=  4 reps=  60 | sd/sigp   0.9983 (1.0000+-0.0031) | exkurt    +2.390 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.267) | acf1  -0.0032 (+-0.0035) | acfabs1  -0.0021 (+-0.0025) | mcorr +0.3040 (0.3000+-0.0042)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0937  P(|rj|>3sd)=0.0093  ratio= 10.03
+DIST CONV t5        rho=0.30 N=   520 | exkurt q05/q25/q50/q75/q95 = +0.95 / +1.52 / +2.00 / +2.46 / +6.18   (mean +2.390)
+ROW  CONV garch     rho=0.30 N=   520 T=  4 reps=  60 | sd/sigp   0.9338 (1.0000+-0.0211) | exkurt    +4.161 (derived      +nan none(4th moment infinite), +-0.387) | acf1  +0.0006 (+-0.0044) | acfabs1  +0.1102 (+-0.0091) | mcorr +0.2925 (0.3000+-0.0048)
+DIST CONV garch     rho=0.30 N=   520 | exkurt q05/q25/q50/q75/q95 = +1.93 / +2.34 / +3.35 / +4.90 / +9.53   (mean +4.161)
+ROW  CONV t5        rho=0.30 N=  2000 T=  4 reps=  60 | sd/sigp   0.9990 (1.0000+-0.0019) | exkurt    +2.973 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.391) | acf1  -0.0003 (+-0.0016) | acfabs1  -0.0036 (+-0.0014) | mcorr +0.2999 (0.3000+-0.0025)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0871  P(|rj|>3sd)=0.0096  ratio=  9.11
+DIST CONV t5        rho=0.30 N=  2000 | exkurt q05/q25/q50/q75/q95 = +1.46 / +1.93 / +2.30 / +2.80 / +4.89   (mean +2.973)
+ROW  CONV garch     rho=0.30 N=  2000 T=  4 reps=  60 | sd/sigp   0.9552 (1.0000+-0.0162) | exkurt    +7.807 (derived      +nan none(4th moment infinite), +-1.101) | acf1  +0.0032 (+-0.0025) | acfabs1  +0.1396 (+-0.0083) | mcorr +0.2935 (0.3000+-0.0021)
+DIST CONV garch     rho=0.30 N=  2000 | exkurt q05/q25/q50/q75/q95 = +2.72 / +3.59 / +5.18 / +7.02 / +20.58   (mean +7.807)
+ROW  CONV t5        rho=0.30 N= 10000 T=  4 reps=  60 | sd/sigp   0.9989 (1.0000+-0.0007) | exkurt    +3.141 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.218) | acf1  +0.0001 (+-0.0007) | acfabs1  -0.0013 (+-0.0006) | mcorr +0.2996 (0.3000+-0.0010)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0851  P(|rj|>3sd)=0.0096  ratio=  8.85
+DIST CONV t5        rho=0.30 N= 10000 | exkurt q05/q25/q50/q75/q95 = +1.90 / +2.31 / +2.58 / +3.24 / +5.60   (mean +3.141)
+ROW  CONV garch     rho=0.30 N= 10000 T=  4 reps=  60 | sd/sigp   1.0040 (1.0000+-0.0121) | exkurt   +20.323 (derived      +nan none(4th moment infinite), +-6.050) | acf1  -0.0013 (+-0.0019) | acfabs1  +0.1818 (+-0.0073) | mcorr +0.2991 (0.3000+-0.0020)
+DIST CONV garch     rho=0.30 N= 10000 | exkurt q05/q25/q50/q75/q95 = +4.63 / +6.14 / +8.63 / +11.92 / +63.05   (mean +20.323)
+ROW  CONV t5        rho=0.30 N=100000 T=  4 reps=  60 | sd/sigp   1.0002 (1.0000+-0.0003) | exkurt    +3.432 (derived    +3.480 6(rho^2+(1-rho)^2), +-0.181) | acf1  -0.0001 (+-0.0002) | acfabs1  +0.0001 (+-0.0002) | mcorr +0.3000 (0.3000+-0.0003)
+TAIL CONV t5        rho=0.30 | P(|rj|>3sd | |ri|>3sd)=0.0877  P(|rj|>3sd)=0.0096  ratio=  9.15
+DIST CONV t5        rho=0.30 N=100000 | exkurt q05/q25/q50/q75/q95 = +2.49 / +2.76 / +2.94 / +3.50 / +5.89   (mean +3.432)
+ROW  CONV garch     rho=0.30 N=100000 T=  4 reps=  60 | sd/sigp   0.9972 (1.0000+-0.0044) | exkurt   +21.234 (derived      +nan none(4th moment infinite), +-2.487) | acf1  +0.0003 (+-0.0004) | acfabs1  +0.1858 (+-0.0038) | mcorr +0.2995 (0.3000+-0.0006)
+DIST CONV garch     rho=0.30 N=100000 | exkurt q05/q25/q50/q75/q95 = +7.70 / +9.04 / +13.77 / +24.91 / +62.79   (mean +21.234)
+CACHE leak_test T=4 N=266 seed=424242 | clean=0b618a10a8a0b2fd primed=a4934db7ab9b1df6 -> LEAK
+CACHE repeat_test | first=0b618a10a8a0b2fd again=3b7246f469e88603 -> UNSTABLE
+CACHE parity N=266: gauss T=4 -> 1330 normals (even), t5 T=4 -> 7980 (even)
+DGP_AUDIT_DONE

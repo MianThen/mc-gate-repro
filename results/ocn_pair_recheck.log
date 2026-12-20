@@ -1,0 +1,11 @@
+PAIR T rho n sel0 sel1 abstain1 b_veto c_gain delta_pp veto_pct fp_ok
+PAIR 0/278 T=  4 rho=0.0 n=8000 sel0=20 sel1=9 abstain=4582 b_veto=11 c_gain=0 delta_pp=-0.14 veto_pct=55.0 fp_ok=1
+PAIR 1/279 T=  4 rho=0.3 n=8000 sel0=60 sel1=18 abstain=5260 b_veto=42 c_gain=0 delta_pp=-0.53 veto_pct=70.0 fp_ok=1
+PAIR 2/280 T=  4 rho=0.7 n=8000 sel0=228 sel1=59 abstain=5907 b_veto=169 c_gain=0 delta_pp=-2.11 veto_pct=74.1 fp_ok=1
+PAIR 9/281 T= 20 rho=0.0 n=8000 sel0=19 sel1=19 abstain=0 b_veto=0 c_gain=0 delta_pp=+0.00 veto_pct=0.0 fp_ok=1
+PAIR 10/282 T= 20 rho=0.3 n=8000 sel0=118 sel1=117 abstain=34 b_veto=1 c_gain=0 delta_pp=-0.01 veto_pct=0.8 fp_ok=1
+PAIR 11/283 T= 20 rho=0.7 n=8000 sel0=185 sel1=172 abstain=690 b_veto=13 c_gain=0 delta_pp=-0.16 veto_pct=7.0 fp_ok=1
+PAIR 18/284 T=100 rho=0.0 n=8000 sel0=49 sel1=49 abstain=1 b_veto=0 c_gain=0 delta_pp=+0.00 veto_pct=0.0 fp_ok=1
+PAIR 19/285 T=100 rho=0.3 n=8000 sel0=371 sel1=371 abstain=6 b_veto=0 c_gain=0 delta_pp=+0.00 veto_pct=0.0 fp_ok=1
+PAIR 20/286 T=100 rho=0.7 n=8000 sel0=155 sel1=137 abstain=690 b_veto=18 c_gain=0 delta_pp=-0.23 veto_pct=11.6 fp_ok=1
+PAIR 99/287 T=  4 rho=0.3 n=2000 sel0=1001 sel1=355 abstain=1319 b_veto=646 c_gain=0 delta_pp=-32.30 veto_pct=64.5 fp_ok=1
