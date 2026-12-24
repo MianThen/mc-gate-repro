@@ -7,8 +7,9 @@ This package contains the source of the gate implementation, the frozen run
 configuration, the aggregation tables, the verification harness and the number
 ledger. **It does not contain the manuscript text.**
 
-Package version v1.1. It supersedes `v1.0-submission` (DOI
-`10.5281/zenodo.25443230`): it adds the archived off-grid run record
+Package version v1.1 (version DOI `10.5281/zenodo.2560211`; git tag `v1.1`).
+It supersedes `v1.0-submission` (DOI `10.5281/zenodo.25443230`): it adds the
+archived off-grid run record
 `results/aggregates_p2.jsonl` and the other files of the twelve-file data set of
 the article's §7.6, drops the superseded `rho_strip_2000` table (with its log),
 ships the provenance checkers in `scripts/`, and ships in `provenance/` the

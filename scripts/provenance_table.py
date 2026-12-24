@@ -270,6 +270,7 @@ PROSE_BINDINGS = [
     ("the 12 data files in `results/`", 12, "denom_total"),
     ("2 run records", 2, "denom_records"),
     ("2 superseded snapshots", 2, "denom_superseded"),
+    ("Two further archived grid records", 2, "grid_records"),
 ]
 SUBSTANTIVE_TABLES = ("6.1", "6.2", "6.5", "6.6", "7.3")
 
@@ -301,6 +302,21 @@ def denom(root):
 
 
 
+def grid_records(root):
+    """§7.6 那句 "Two further archived grid records" 的计数：包内 provenance/grid_run_records/，
+    树内 cpp_engine/docs/mc_gate_results/（只数 aggregates_full_grid_*.jsonl）。找不到 = 没查。"""
+    for rel, only_prefix in (("provenance/grid_run_records", False),
+                             ("cpp_engine/docs/mc_gate_results", True)):
+        d = os.path.join(root, rel)
+        if os.path.isdir(d):
+            fs = sorted(f for f in os.listdir(d)
+                        if os.path.isfile(os.path.join(d, f))
+                        and (not only_prefix or f.startswith("aggregates_full_grid_")))
+            if fs:
+                return [os.path.join(d, f) for f in fs], d
+    return None, None
+
+
 def prose_counts(root, products, inventory):
     hand, unused, measured, derived, err = gap_classes(products, inventory)
     if err:
@@ -310,6 +326,10 @@ def prose_counts(root, products, inventory):
     files, g = denom(root)
     if g["other"]:
         return None, "分母分组不全（不在清单的 role 里）：%s" % " ".join(g["other"])
+    grid_files, _gd = grid_records(root)
+    if grid_files is None:
+        return None, "网格记录目录找不到（provenance/grid_run_records/ 或 docs/mc_gate_results/）—— 没查，不是通过"
+    vals["grid_records"] = len(grid_files)
     vals["denom_total"] = len(files)
     vals["denom_products"] = len(g["products"])
     vals["denom_records"] = len(g["run records"])
