@@ -1,6 +1,6 @@
 # Excerpt — SECTION7_verification.md
 
-Quoted declaration sites from the manuscript (frozen tag results-freeze-1.52).
+Quoted declaration sites from the manuscript (frozen tag results-freeze-1.53).
 The package does not ship the manuscript text; these excerpts exist so that the
 provenance checks can resolve `basis` declarations without it.
 
