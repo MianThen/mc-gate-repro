@@ -60,6 +60,31 @@ def load_cells():
     return d["cells"] if isinstance(d, dict) and "cells" in d else d
 
 
+def _config_at_head():
+    """本次读到的 config 是否等于 HEAD 版（0=不一致/无法判定）。"""
+    import hashlib
+    import subprocess
+    try:
+        with open(CONFIG, "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+    except OSError:
+        return 0
+    cfg_dir = os.path.dirname(os.path.abspath(CONFIG))
+    try:
+        root = subprocess.run(["git", "-C", cfg_dir, "rev-parse", "--show-toplevel"],
+                              capture_output=True, text=True)
+        if root.returncode != 0:
+            return -1                    # 不是 git 树，无法判定（打印 SKIP）
+        rel = os.path.relpath(os.path.abspath(CONFIG), root.stdout.strip())
+        blob = subprocess.run(["git", "-C", root.stdout.strip(), "show", "HEAD:" + rel.replace(os.sep, "/")],
+                              capture_output=True)
+        if blob.returncode != 0:
+            return 0
+        return 1 if hashlib.sha256(blob.stdout).hexdigest() == got else 0
+    except OSError:
+        return -1
+
+
 def config_fingerprint():
     """打印本次实际读到的 config 路径与 sha256。
 
@@ -81,6 +106,16 @@ def main():
     path, sha = config_fingerprint()
     print("CONFIG %s" % path)
     print("CONFIG_SHA256 %s" % sha)
+    at_head = _config_at_head()
+    print("CONFIG_AT_HEAD %d" % at_head)
+    if at_head == 0 and "--check" in sys.argv:
+        # 读到的 config 不是 HEAD 版：判据仍可算，但它算的不是正文那套网格。
+        # 2026-12-20 实测：主树磁盘上的 mc_gate_core_v1.json 曾为 278 格，HEAD 为 680 格。
+        print("HEAD_GUARD_DIRTY 本次读到的 config 与 HEAD 不一致，--check 的结论不代表 HEAD：")
+        print("  git -C <主树> worktree add --detach /tmp/mcgate_head <基线 SHA>")
+        print("  MC_GATE_CONFIG=/tmp/mcgate_head/cpp_engine/configs/mc/mc_gate_core_v1.json \\")
+        print("    python3 mc_gate_reps_table.py --check 421 214 45")
+        return 2
     cells = load_cells()
     by_block = defaultdict(Counter)
     for c in cells:

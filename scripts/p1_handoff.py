@@ -17,11 +17,13 @@ Setting dsr == bh and multiplying by sqrt(N)/kGateScale gives the closed form
 N enters only through sqrt(N/(N-1)) = 1 + 1/(2N) + O(N^-2), hence rho* is
 N-invariant to O(1/N).
 
-Outputs (same directory): rho_star.csv, q_star.csv, band.csv, figA_handoff.png
+Outputs (same directory): rho_star.csv, q_star.csv, band.csv, figA_handoff.pdf
 """
 import csv
 import math
 import os
+
+from gate_roots import MBAR_MEASURED   # 唯一的实测相关水平（未截断 0.6077）
 
 from scipy.optimize import brentq
 from scipy.stats import norm
@@ -155,33 +157,42 @@ def main():
     import matplotlib.pyplot as plt
     import numpy as np
 
-    fig, ax = plt.subplots(figsize=(9.0, 5.4))
+    # 版心：sn-jnl 单栏 text width = 31pc = 5.16 in。图按**成品尺寸**出，
+    # 于是 \includegraphics[width=\linewidth] 是 1:1 缩放，字号即所见。
+    plt.rcParams.update({"font.size": 7.5, "axes.labelsize": 8, "xtick.labelsize": 7,
+                         "ytick.labelsize": 7, "legend.fontsize": 6.5,
+                         "axes.titlesize": 8, "pdf.fonttype": 42})
+    fig, ax = plt.subplots(figsize=(5.16, 3.2))
     grid = np.linspace(0.0, 0.95, 96)
     for T, color in zip(Ts, ("#2E86AB", "#E08E45", "#C4453C")):
         bands = [dsr_thr(teff(T, m_of_rho(r)), 266, Q) - bh_thr(T, 266, Q) for r in grid]
-        ax.plot(grid, bands, color=color, lw=2.0, label=f"T={T}  (thr_dsr - thr_bh)")
+        ax.plot(grid, bands, color=color, lw=1.5, label=f"T={T}")
         rs = rho_star_m(T)
-        ax.plot([rs], [0.0], "o", color=color, ms=7, zorder=5)
+        ax.plot([rs], [0.0], "o", color=color, ms=4.5, zorder=5)
         ax.annotate(f"$\\rho^*$={rs:.3f}", xy=(rs, 0.0),
-                    xytext=(rs - 0.055, -0.075 - 0.055 * Ts.index(T)),
-                    color=color, fontsize=9,
-                    arrowprops=dict(arrowstyle="-", color=color, lw=0.8))
-    ax.axhline(0.0, color="k", lw=1.0)
-    ax.axhline(0.20, color="gray", ls="--", lw=0.9)
-    ax.axhline(-0.20, color="gray", ls="--", lw=0.9)
-    ax.axvspan(0.561, 0.661, color="gray", alpha=0.12)
-    ax.axvline(0.61, color="gray", lw=1.2, ls=":")
-    ax.text(0.612, -0.60, r"$\bar\rho$=0.61" + "\n(real A-share)", fontsize=8, color="gray")
-    ax.text(0.30, 0.225, "|band| = 0.20 -> DISCRIMINABLE", fontsize=7.5, color="gray")
-    ax.set_xlabel(r"design $\rho$   (band evaluated at the empirical $\bar m(\rho)$; "
-                  r"$\bar m(0)=0.049$ due to $E|r|\approx\sqrt{2/\pi N}$)")
-    ax.set_ylabel("band = thr_dsr - thr_bh   (>0: DSR binds)")
-    ax.set_title("Fig A - binding-threshold handoff:  band > 0 -> DSR regime,  band < 0 -> BH regime")
-    ax.legend(loc="lower left", fontsize=9)
-    ax.grid(alpha=0.25)
-    fig.tight_layout()
-    fig.savefig(os.path.join(HERE, "figA_handoff.png"), dpi=160)
-    print("wrote rho_star.csv q_star.csv band.csv figA_handoff.png ->", HERE)
+                    xytext=(rs - 0.085, -0.075 - 0.055 * Ts.index(T)),
+                    color=color, fontsize=6.5,
+                    arrowprops=dict(arrowstyle="-", color=color, lw=0.6))
+    ax.axhline(0.0, color="k", lw=0.9)
+    ax.axhline(0.20, color="gray", ls="--", lw=0.7)
+    ax.axhline(-0.20, color="gray", ls="--", lw=0.7)
+    ax.axvspan(MBAR_MEASURED - 0.05, MBAR_MEASURED + 0.05, color="gray", alpha=0.12)
+    ax.axvline(MBAR_MEASURED, color="gray", lw=0.9, ls=":")
+    ax.text(MBAR_MEASURED + 0.012, -0.60,
+            "$\\bar\\rho$=%.4f" % MBAR_MEASURED + "\n(real four-arm)", fontsize=6.5, color="gray")
+    ax.text(0.24, 0.235, "$|$band$|$ = 0.20 $\\to$ DISCRIMINABLE", fontsize=6.5, color="gray")
+    ax.set_xlabel(r"design $\rho$   (band at the empirical $\bar m(\rho)$)")
+    ax.set_ylabel(r"band = $\tau_{dsr}-\tau_{bh}$   ($>0$: DSR binds)")
+    ax.set_xlim(0.0, 0.95)
+    # 图内不放标题：编号与标题由 \caption 给出（否则会与 "Fig. 1" 重复）
+    ax.legend(loc="lower left", frameon=False)
+    ax.grid(alpha=0.25, lw=0.5)
+    fig.tight_layout(pad=0.3)
+    fig.savefig(os.path.join(HERE, "figA_handoff.pdf"))
+    for stale in ("figA_handoff.png",):
+        if os.path.exists(os.path.join(HERE, stale)):
+            os.remove(os.path.join(HERE, stale))
+    print("wrote rho_star.csv q_star.csv band.csv figA_handoff.pdf ->", HERE)
     print("\nrho*: " + ", ".join(f"T={T}: {rho_star_m(T):.4f}" for T in Ts))
     print("q*  (rho=0.3): " + ", ".join(
         f"T={T}: {'NA' if q_star(T, 0.3) is None else round(q_star(T, 0.3), 4)}" for T in Ts))
