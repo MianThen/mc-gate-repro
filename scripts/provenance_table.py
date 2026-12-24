@@ -123,11 +123,11 @@ INVENTORY = {
         label="off-grid scan", note="",
         pathnote="summary_p2.csv 的 JSONL 孪生（run A-D，cell_id 9000-93xx）"),
     "aggregates_full_grid_20261102.jsonl": dict(
-        role="input", fam="archived run record (11-02/11-03 grid: ABL 120, ALT w/o rho)",
+        role="input", fam="archived grid record (11-02/11-03 grid: ABL 120, ALT w/o rho)",
         basis="RESULTS6_PRECHECK.md", label="aggregates_full_grid_20261102.jsonl", note="",
         pathnote="cpp_engine/docs/mc_gate_results/；**不是当前 680 格**（RESULTS6_PRECHECK §2）"),
     "aggregates_full_grid_20261103_run2.jsonl": dict(
-        role="input", fam="archived run record (11-02/11-03 grid: ABL 120, ALT w/o rho)",
+        role="input", fam="archived grid record (11-02/11-03 grid: ABL 120, ALT w/o rho)",
         basis="RESULTS6_PRECHECK.md", label="20261103_run2.jsonl", note="",
         aliases=["_20261103_run2.jsonl"],
         pathnote="cpp_engine/docs/mc_gate_results/；**不是当前 680 格**"),
@@ -267,7 +267,7 @@ PROSE_BINDINGS = [
     ("the five claim-carrying tables", 5, "claim_tables"),
     ("four carry a value binding that covers 50 printed cells", 4, "tables_bound"),
     ("50 printed cells", 50, "cells"),
-    ("12 data files shipped with the paper", 12, "denom_total"),
+    ("the 12 data files in `results/`", 12, "denom_total"),
     ("2 run records", 2, "denom_records"),
     ("2 superseded snapshots", 2, "denom_superseded"),
 ]

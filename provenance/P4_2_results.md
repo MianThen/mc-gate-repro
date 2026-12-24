@@ -1,6 +1,6 @@
 # Excerpt — P4_2_results.md
 
-Quoted declaration sites from the manuscript (frozen tag results-freeze-1.49).
+Quoted declaration sites from the manuscript (frozen tag results-freeze-1.51).
 The package does not ship the manuscript text; these excerpts exist so that the
 provenance checks can resolve `basis` declarations without it.
 

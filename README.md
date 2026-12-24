@@ -12,7 +12,7 @@ Package version v1.1. It supersedes `v1.0-submission` (DOI
 `results/aggregates_p2.jsonl` and the other files of the twelve-file data set of
 the article's §7.6, drops the superseded `rho_strip_2000` table (with its log),
 ships the provenance checkers in `scripts/`, and ships in `provenance/` the
-declaration excerpts and archived grid run records those checkers need.
+declaration excerpts and archived grid records those checkers need.
 
 ## Frozen configuration identity
 
@@ -61,8 +61,8 @@ results/         aggregation tables, logs and probe outputs (12 data files)
 provenance/      number ledger (PAPER_NUMBERS.md), declaration excerpts
                  (SECTION2_excerpt.md, SECTION5_4_excerpt.md,
                  SECTION7_excerpt.md, RESULTS6_PRECHECK.md, P4_2_results.md,
-                 CLAIM_EVIDENCE_MATRIX.md) and archived grid run records
-                 (grid_run_records/)
+                 CLAIM_EVIDENCE_MATRIX.md) and two archived grid records
+                 (grid_run_records/; not counted in the 12 data files of §7.6)
 ```
 
 ## Provenance chain

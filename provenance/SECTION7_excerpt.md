@@ -1,6 +1,6 @@
 # Excerpt — SECTION7_verification.md
 
-Quoted declaration sites from the manuscript (frozen tag results-freeze-1.49).
+Quoted declaration sites from the manuscript (frozen tag results-freeze-1.51).
 The package does not ship the manuscript text; these excerpts exist so that the
 provenance checks can resolve `basis` declarations without it.
 
@@ -12,10 +12,11 @@ provenance checks can resolve `basis` declarations without it.
 Artefact coverage is a third denominator, and the acceptance harness cannot see it: each archived
 file is assigned a family mechanically from its key set — the column names of a CSV, the first-record
 keys of a JSONL — and checked against the domain that declares that family: the configuration for the
-grid, and the section that declares each off-grid family. The inventory covers the 12 data files
-shipped with the paper — 8 archived data products, 2 run records and 2 superseded snapshots —
-separates the files into 5 hand-built gaps and 0 unused files, with 2 measured ranges that no file
-backs, and reports 1 derived quantity separately, excluded from the gap count. Across the five
+grid, and the section that declares each off-grid family. the inventory covers the 12 data files in
+`results/` — 8 archived data products, 2 run records and 2 superseded snapshots — separates the
+files into 5 hand-built gaps and 0 unused files, with 2 measured ranges that no file backs, and
+reports 1 derived quantity separately, excluded from the gap count. Two further archived grid
+records are shipped in `provenance/grid_run_records/` and are not counted in this coverage total. Across the five
 claim-carrying tables (6.1, 6.2, 6.5, 6.6 and 7.3), four carry a value binding that covers 50
 printed cells, and the remaining one (6.5) is derived from equations (3.3) and (3.12) and is not
 counted as a gap. Every one of those counts is printed by one of the two tools,
